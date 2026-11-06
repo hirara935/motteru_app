@@ -1,0 +1,28 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+
+<h1>ログイン</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <div>
+        <label for="email">メールアドレス</label>
+        <input type="email" id="email" name="email">
+    </div>
+
+    <div>
+        <label for="password">パスワード</label>
+        <input type="password" id="password" name="password">
+    </div>
+
+    <button type="submit">ログイン</button>
+</form>
+<p>アカウントをお持ちでない方</p>
+
+<a href="{% url 'main:signup' %}">
+    <button type="button">新規会員登録</button>
+</a>
+
+{% endblock %}

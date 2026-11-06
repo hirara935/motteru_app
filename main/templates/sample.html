@@ -1,0 +1,10 @@
+<h1>{{ name|upper }}</h1>
+<h1>{{ page_url|urlize }}</h1>
+<p>BMI: {{ bmi|floatformat:2 }}</p>
+<p>給料: {{ salary|default:'秘密' }}</p>
+<p>{{ fruits|random|lower }}</p>
+<p>{{ fruits|join:', '}}</p>
+<p>{{ msg|linebreaks }}</p>
+<p>{{ msg2|truncatechars:7 }}</p>
+
+<a href="{% url 'main:home' first_name='Hanako'  last_name='Kimura' %}">Home</a>
