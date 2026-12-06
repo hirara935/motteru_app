@@ -4,8 +4,45 @@
         <meta charset="utf-8">
         <title>{% block title %}My Page{% endblock %}</title>
     </head>
+
     <body>
-        <h1>My Page</h1>
+       
+    <h1>
+        <a href="{% url 'main:home' %}" style="color: black; text-decoration: none;">
+            MOTTERU
+        </a>
+    </h1>
+
+        
+    {% if user.is_authenticated %}
+        <p>ログイン中：{{ user.email }}</p>
+
+
+    {% else %}
+        <p>ログインしていません</p>
+        <a href="{% url 'main:login' %}">ログイン</a>
+        <a href="{% url 'main:signup' %}">新規登録</a>
+    {% endif %}
         {% block content %}{% endblock %}
+
+ 
+<nav>
+    <span>作品</span>
+    <span>材料</span>
+
+    {% if user.is_authenticated %}
+        <span>お気に入り</span>
+        <span>買い物リスト</span>
+        <a href="{% url 'main:account' %}">アカウント</a>
+    {% else %}
+        <a href="{% url 'main:login' %}">お気に入り</a>
+        <a href="{% url 'main:login' %}">買い物リスト</a>
+        <a href="{% url 'main:login' %}">アカウント</a>
+    {% endif %}
+</nav>
+
+
+
+
     </body>
 </html>

@@ -1,6 +1,8 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
-from django.contrib.auth import authenticate, login as auth_login
+from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
+from .models import User
+from django.contrib.auth.decorators import login_required
 
 def index(request):
     value = "Good bye"
@@ -69,4 +71,27 @@ def signup(request):
                 'error': 'パスワードが一致しません'
             })
 
+        user = User.objects.create_user(
+            username=email,
+            email=email,
+            password=password,
+            nickname=nickname,
+            user_type=int(user_type)
+        )
+
+        auth_login(request, user)
+        return redirect('main:home')
+
     return render(request, 'main/signup.html')
+
+
+
+def logout_view(request):
+    if request.method == 'POST':
+        auth_logout(request)
+        return redirect('main:home')
+    return redirect('main:home')
+
+@login_required
+def account(request):
+    return render(request, 'main/account.html')

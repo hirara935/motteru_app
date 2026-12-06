@@ -1,0 +1,29 @@
+
+{% extends 'main/base.html' %}
+
+{% block title %}アカウント | MOTTERU{% endblock %}
+
+{% block content %}
+    <h2>アカウント</h2>
+
+    <div>
+        <button type="button">メールアドレスの変更</button>
+        <button type="button">パスワードの変更</button>
+    </div>
+
+    <div>
+        <button type="button">プロフィール編集</button>
+        <button type="button">お子さま情報管理</button>
+    </div>
+
+    <div>
+        <button type="button">家族設定</button>
+    </div>
+
+
+    <form action="{% url 'main:logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit">ログアウト</button>
+    </form>
+
+{% endblock %}
