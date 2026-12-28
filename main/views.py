@@ -3,6 +3,9 @@ from django.http import HttpResponse
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
 from .models import User
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
+import re
 
 def index(request):
     value = "Good bye"
@@ -66,9 +69,30 @@ def signup(request):
         nickname = request.POST.get('nickname')
         user_type = request.POST.get('user_type')
 
+        form_data = {
+            'email': email,
+            'nickname': nickname,
+            'user_type': user_type,
+        }
+
+        try:
+            validate_password(password or '', user=User(username=email, email=email))
+        except ValidationError as e:
+            return render(request, 'main/signup.html', {
+                'error': '\n'.join(e.messages),
+                'form_data': form_data
+            })
+
+        if not re.search(r'[a-zA-Z]', password) or not re.search(r'[0-9]', password):
+            return render(request, 'main/signup.html', {
+                'error': 'パスワードには英字と数字の両方を含めてください',
+                'form_data': form_data
+            })
+
         if password != password_confirm:
             return render(request, 'main/signup.html', {
-                'error': 'パスワードが一致しません'
+                'error': 'パスワードが一致しません',
+                'form_data': form_data
             })
 
         user = User.objects.create_user(
