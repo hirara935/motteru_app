@@ -75,6 +75,12 @@ def signup(request):
             'user_type': user_type,
         }
 
+        if User.objects.filter(email__iexact=email).exists():
+            return render(request, 'main/signup.html', {
+                'error': 'このメールアドレスはすでに登録されています',
+                'form_data': form_data
+            })
+
         try:
             validate_password(password or '', user=User(username=email, email=email))
         except ValidationError as e:
